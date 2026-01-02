@@ -1,0 +1,241 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Style x:Key="BottomHeaderExpander" TargetType="Expander">
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Expander">
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="*" />
+							<RowDefinition Height="30" />
+						</Grid.RowDefinitions>
+
+						<!--  위쪽 Content  -->
+						<ContentPresenter
+							x:Name="ExpandSite"
+							Grid.Row="0"
+							ContentSource="Content"
+							Visibility="Collapsed" />
+
+						<!--  아래쪽 Header  -->
+						<ToggleButton
+							x:Name="HeaderSite"
+							Grid.Row="1"
+							MinHeight="30"
+							Padding="12,0,8,0"
+							HorizontalContentAlignment="Stretch"
+							Background="{DynamicResource Agent500}"
+							BorderThickness="0"
+							Focusable="False"
+							IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}">
+							<ToggleButton.Style>
+								<Style TargetType="ToggleButton">
+									<Setter Property="Background" Value="{DynamicResource Agent500}" />
+									<Setter Property="Template">
+										<Setter.Value>
+											<ControlTemplate TargetType="ToggleButton">
+												<Border
+													x:Name="border"
+													Background="{TemplateBinding Background}"
+													CornerRadius="5,5,0,0">
+													<ContentPresenter
+														Margin="{TemplateBinding Padding}"
+														HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+														VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+												</Border>
+												<ControlTemplate.Triggers>
+													<Trigger Property="IsMouseOver" Value="True">
+														<Setter TargetName="border" Property="Background" Value="{DynamicResource Agent400}" />
+													</Trigger>
+												</ControlTemplate.Triggers>
+											</ControlTemplate>
+										</Setter.Value>
+									</Setter>
+								</Style>
+							</ToggleButton.Style>
+
+							<Grid HorizontalAlignment="Stretch">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+									<ColumnDefinition Width="Auto" />
+								</Grid.ColumnDefinitions>
+
+								<!--  제목 텍스트  -->
+								<TextBlock
+									Grid.Column="0"
+									VerticalAlignment="Center"
+									Foreground="{DynamicResource White}"
+									Style="{DynamicResource Titleh4}"
+									Text="{TemplateBinding Header}" />
+
+								<!--  부제목 텍스트  -->
+								<TextBlock
+									Grid.Column="1"
+									Margin="12,0,0,0"
+									VerticalAlignment="Center"
+									Foreground="{DynamicResource White}"
+									Style="{DynamicResource Body3}"
+									Text="{TemplateBinding Tag}" />
+
+								<!--  화살표 이미지 (접힘 상태)  -->
+								<Image
+									x:Name="ArrowDown"
+									Grid.Column="3"
+									Width="20"
+									Height="20"
+									Margin="0,0,12,0"
+									HorizontalAlignment="Right"
+									VerticalAlignment="Center"
+									Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropup_arrow_white.png"
+									Visibility="Visible" />
+
+								<!--  화살표 이미지 (펼침 상태)  -->
+								<Image
+									x:Name="ArrowUp"
+									Grid.Column="3"
+									Width="20"
+									Height="20"
+									Margin="0,0,12,0"
+									HorizontalAlignment="Right"
+									VerticalAlignment="Center"
+									Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropdown_arrow_white.png"
+									Visibility="Collapsed" />
+							</Grid>
+						</ToggleButton>
+					</Grid>
+
+					<!--  펼침 상태일 때 이미지 전환  -->
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsExpanded" Value="True">
+							<Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+							<Setter TargetName="ArrowDown" Property="Visibility" Value="Collapsed" />
+							<Setter TargetName="ArrowUp" Property="Visibility" Value="Visible" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+	<Style x:Key="TopHeaderExpander" TargetType="Expander">
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Expander">
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="30" />
+							<RowDefinition Height="*" />
+						</Grid.RowDefinitions>
+
+						<!--  위쪽 Header  -->
+						<ToggleButton
+							x:Name="HeaderSite"
+							Grid.Row="0"
+							MinHeight="30"
+							Padding="12,0,8,0"
+							HorizontalContentAlignment="Stretch"
+							Background="{DynamicResource Agent500}"
+							BorderThickness="0"
+							Focusable="False"
+							IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}">
+							<ToggleButton.Style>
+								<Style TargetType="ToggleButton">
+									<Setter Property="Background" Value="{DynamicResource Agent500}" />
+									<Setter Property="Template">
+										<Setter.Value>
+											<ControlTemplate TargetType="ToggleButton">
+												<Border
+													x:Name="border"
+													Background="{TemplateBinding Background}"
+													CornerRadius="5,5,0,0">
+													<ContentPresenter
+														Margin="{TemplateBinding Padding}"
+														HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+														VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+												</Border>
+												<ControlTemplate.Triggers>
+													<Trigger Property="IsMouseOver" Value="True">
+														<Setter TargetName="border" Property="Background" Value="{DynamicResource Agent400}" />
+													</Trigger>
+												</ControlTemplate.Triggers>
+											</ControlTemplate>
+										</Setter.Value>
+									</Setter>
+								</Style>
+							</ToggleButton.Style>
+
+							<Grid HorizontalAlignment="Stretch">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+									<ColumnDefinition Width="Auto" />
+								</Grid.ColumnDefinitions>
+
+								<!--  제목 텍스트  -->
+								<TextBlock
+									Grid.Column="0"
+									VerticalAlignment="Center"
+									Foreground="{DynamicResource White}"
+									Style="{DynamicResource Titleh4}"
+									Text="{TemplateBinding Header}" />
+
+								<!--  부제목 텍스트  -->
+								<TextBlock
+									Grid.Column="1"
+									Margin="12,0,0,0"
+									VerticalAlignment="Center"
+									Foreground="{DynamicResource White}"
+									Style="{DynamicResource Body3}"
+									Text="{TemplateBinding Tag}" />
+
+								<!--  화살표 이미지 (접힘 상태)  -->
+								<Image
+									x:Name="ArrowDown"
+									Grid.Column="3"
+									Width="20"
+									Height="20"
+									Margin="0,0,12,0"
+									HorizontalAlignment="Right"
+									VerticalAlignment="Center"
+									Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropup_arrow_white.png"
+									Visibility="Visible" />
+
+								<!--  화살표 이미지 (펼침 상태)  -->
+								<Image
+									x:Name="ArrowUp"
+									Grid.Column="3"
+									Width="20"
+									Height="20"
+									Margin="0,0,12,0"
+									HorizontalAlignment="Right"
+									VerticalAlignment="Center"
+									Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropdown_arrow_white.png"
+									Visibility="Collapsed" />
+							</Grid>
+						</ToggleButton>
+
+						<!--  아래쪽 Content  -->
+						<ContentPresenter
+							x:Name="ExpandSite"
+							Grid.Row="1"
+							ContentSource="Content"
+							Visibility="Collapsed" />
+					</Grid>
+
+					<!--  펼침 상태일 때 이미지 전환  -->
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsExpanded" Value="True">
+							<Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+							<Setter TargetName="ArrowDown" Property="Visibility" Value="Collapsed" />
+							<Setter TargetName="ArrowUp" Property="Visibility" Value="Visible" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+</ResourceDictionary>

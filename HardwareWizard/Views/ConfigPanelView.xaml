@@ -1,0 +1,20 @@
+<UserControl x:Class="HardwareWizard.Views.ConfigPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:views="clr-namespace:HardwareWizard.Views"
+             mc:Ignorable="d">
+    
+    <!-- ConfigPanelView: 오른쪽 설정 패널 -->
+    <Border Style="{StaticResource CardStyle}">
+        <Grid>
+            <!-- EmptyStateView (하드웨어 미선택 시) -->
+            <views:EmptyStateView Visibility="{Binding SelectedHardware, Converter={StaticResource NullToInverseVisibilityConverter}}"/>
+            
+            <!-- HardwareSettingView (하드웨어 선택 시) -->
+            <views:HardwareSettingView Visibility="{Binding SelectedHardware, Converter={StaticResource NullToVisibilityConverter}}"/>
+        </Grid>
+    </Border>
+</UserControl>
+

@@ -1,0 +1,191 @@
+﻿<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:converters="clr-namespace:UserControlsLib.Converters">
+
+	<converters:CheckMarkSizeConverter x:Key="CheckMarkSizeConverter" />
+
+	<Style x:Key="CheckBoxDefault" TargetType="CheckBox">
+		<!--  기본 상태 (Enabled) 색상 및 폰트  -->
+		<Setter Property="BorderBrush" Value="{DynamicResource Gray400}" />
+		<Setter Property="Background" Value="{DynamicResource Gray300}" />
+		<!--  Body2 폰트 패밀리  -->
+		<Setter Property="FontFamily" Value="{DynamicResource ButtonFontFamily}" />
+		<!--  기본 텍스트 색상  -->
+		<Setter Property="Foreground" Value="{DynamicResource Gray900}" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+		<Setter Property="HorizontalContentAlignment" Value="Left" />
+		<!--  체크박스와 텍스트 간격  -->
+		<Setter Property="Padding" Value="5,0,0,0" />
+		<Setter Property="Width" Value="16" />
+		<Setter Property="Height" Value="16" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="CheckBox">
+					<!--  체크박스 + Content 표시를 위한 StackPanel  -->
+					<StackPanel
+						HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+						VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+						Background="Transparent"
+						Orientation="Horizontal">
+						<!--  배경 투명 처리  -->
+
+						<!--  체크박스 영역  -->
+						<Grid
+							Width="{TemplateBinding Width}"
+							Height="{TemplateBinding Height}"
+							VerticalAlignment="Center">
+							<Border
+								x:Name="PART_Border"
+								Background="{TemplateBinding Background}"
+								BorderBrush="{TemplateBinding BorderBrush}"
+								BorderThickness="1"
+								CornerRadius="2" />
+
+							<Image
+								x:Name="PART_CheckMark"
+								Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource CheckMarkSizeConverter}}"
+								Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource CheckMarkSizeConverter}}"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center"
+								Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/Check01.png"
+								Visibility="Collapsed" />
+
+							<Image
+								x:Name="PART_CheckMarkDisabled"
+								Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource CheckMarkSizeConverter}}"
+								Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Grid}, Converter={StaticResource CheckMarkSizeConverter}}"
+								HorizontalAlignment="Center"
+								VerticalAlignment="Center"
+								Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/Check02.png"
+								Visibility="Collapsed" />
+						</Grid>
+
+						<!--  Content 영역  -->
+						<ContentPresenter
+							x:Name="PART_ContentPresenter"
+							Margin="{TemplateBinding Padding}"
+							HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+							Content="{TemplateBinding Content}"
+							ContentTemplate="{TemplateBinding ContentTemplate}"
+							RecognizesAccessKey="True" />
+					</StackPanel>
+
+					<ControlTemplate.Triggers>
+						<!--  ==================== 상태 변화 트리거 ====================  -->
+
+						<!--  기본 상태 (Unchecked, Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsChecked" Value="False" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Gray50}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine500}" />
+							<Setter Property="Foreground" Value="{DynamicResource Gray900}" />
+						</MultiTrigger>
+
+						<!--  Hover 상태 (Unchecked, Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsMouseOver" Value="True" />
+								<Condition Property="IsChecked" Value="False" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Gray50}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine400}" />
+							<!--  Hover 시 테두리 색 변경  -->
+						</MultiTrigger>
+
+						<!--  Pressed 상태 (Unchecked, Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsPressed" Value="True" />
+								<Condition Property="IsChecked" Value="False" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Machine400}" />
+							<!--  Pressed 시 배경 변경  -->
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine500}" />
+						</MultiTrigger>
+
+						<!--  체크된 상태 (Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsChecked" Value="True" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Machine500}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine500}" />
+							<Setter TargetName="PART_CheckMark" Property="Visibility" Value="Visible" />
+							<Setter TargetName="PART_CheckMarkDisabled" Property="Visibility" Value="Collapsed" />
+							<Setter Property="Foreground" Value="{DynamicResource Gray900}" />
+						</MultiTrigger>
+
+						<!--  Hover 상태 (Checked, Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsMouseOver" Value="True" />
+								<Condition Property="IsChecked" Value="True" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Machine400}" />
+							<!--  Hover 시 배경 변경  -->
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine400}" />
+						</MultiTrigger>
+
+						<!--  Pressed 상태 (Checked, Enabled)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsPressed" Value="True" />
+								<Condition Property="IsChecked" Value="True" />
+								<Condition Property="IsEnabled" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Machine700}" />
+							<!--  Pressed 시 배경 변경  -->
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Machine700}" />
+						</MultiTrigger>
+
+						<!--  Disabled 상태 (Unchecked)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsEnabled" Value="False" />
+								<Condition Property="IsChecked" Value="False" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Gray200}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Gray400}" />
+							<Setter Property="Foreground" Value="{DynamicResource Gray400}" />
+							<Setter TargetName="PART_CheckMark" Property="Visibility" Value="Collapsed" />
+							<Setter TargetName="PART_CheckMarkDisabled" Property="Visibility" Value="Collapsed" />
+						</MultiTrigger>
+
+						<!--  Disabled 상태 (Checked)  -->
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition Property="IsEnabled" Value="False" />
+								<Condition Property="IsChecked" Value="True" />
+							</MultiTrigger.Conditions>
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Gray200}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Gray400}" />
+							<Setter Property="Foreground" Value="{DynamicResource Gray400}" />
+							<Setter TargetName="PART_CheckMark" Property="Visibility" Value="Collapsed" />
+							<Setter TargetName="PART_CheckMarkDisabled" Property="Visibility" Value="Visible" />
+							<!--  Disabled 체크 아이콘 표시  -->
+						</MultiTrigger>
+
+						<!--  에러 상태  -->
+						<Trigger Property="Validation.HasError" Value="True">
+							<Setter TargetName="PART_Border" Property="Background" Value="{DynamicResource Red50}" />
+							<Setter TargetName="PART_Border" Property="BorderBrush" Value="{DynamicResource Red500}" />
+							<Setter Property="Foreground" Value="{DynamicResource Red500}" />
+							<!--  에러 시 텍스트 색상 변경  -->
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+
+</ResourceDictionary>

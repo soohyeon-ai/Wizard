@@ -1,0 +1,130 @@
+<!--
+╔═══════════════════════════════════════════════════════════════════════════╗
+║  NumberInput UserControl                                                  ║
+║  신규 UserControl 제안 - UserControlsLib1 추가 권장                          ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📌 제안 이유:
+  - 기존 UserControlsLib1에 Up/Down 버튼 포함 숫자 입력 컨트롤 없음
+  - Textbox_numeric.xaml은 텍스트 입력 방식만 지원
+  - 하드웨어 설정, 수량 선택 등 범용적 사용 가능
+
+📁 권장 위치:
+  UserControlsLib1/Styles/Usercontrol/NumberInput.xaml
+
+🎨 기존 리소스 재활용:
+  - Project_Color.xaml (Gray, Machine 색상)
+  - Project_Font.xaml (Body1 폰트)
+
+🔧 사용 예시:
+  <local:NumberInput 
+      Value="{Binding Quantity, Mode=TwoWay}"
+      Minimum="0"
+      Maximum="99"
+      IsEnabled="{Binding IsChecked}"
+      Width="78" Height="28"/>
+-->
+
+<UserControl x:Class="UserControlsLib1.Styles.Usercontrol.NumberInput"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="28" d:DesignWidth="78">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib1;component/Styles/Project_Color.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib1;component/Styles/Project_Font.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Arrow Button 스타일 -->
+            <Style x:Key="ArrowButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Width" Value="10"/>
+                <Setter Property="Height" Value="10"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}">
+                                <Path x:Name="Arrow"
+                                      Fill="{StaticResource Gray800}"
+                                      Data="M5,7 L8,3 L2,3 Z"
+                                      Stretch="Uniform"
+                                      Width="6" Height="6"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource Machine500}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource Gray500}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- NumberInput Container -->
+    <Border x:Name="MainBorder"
+            Background="{StaticResource White}"
+            BorderBrush="{StaticResource Gray400}"
+            BorderThickness="0.8"
+            CornerRadius="5">
+        
+        <Grid Margin="8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Value Display -->
+            <TextBlock x:Name="ValueDisplay"
+                       Grid.Column="0"
+                       Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Style="{StaticResource Body1}"
+                       Foreground="{StaticResource Gray800}"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Left"/>
+
+            <!-- Up/Down Buttons -->
+            <StackPanel Grid.Column="1" 
+                       Orientation="Vertical"
+                       VerticalAlignment="Center"
+                       Margin="4,0,0,0">
+                
+                <!-- Increment Button (Up Arrow) -->
+                <Button x:Name="IncrementButton"
+                       Style="{StaticResource ArrowButtonStyle}"
+                       Click="IncrementButton_Click">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="0" CenterX="5" CenterY="5"/>
+                    </Button.RenderTransform>
+                </Button>
+
+                <!-- Decrement Button (Down Arrow) -->
+                <Button x:Name="DecrementButton"
+                       Style="{StaticResource ArrowButtonStyle}"
+                       Margin="0,2,0,0"
+                       Click="DecrementButton_Click">
+                    <Button.RenderTransform>
+                        <RotateTransform Angle="180" CenterX="5" CenterY="5"/>
+                    </Button.RenderTransform>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+
+</UserControl>
+

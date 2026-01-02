@@ -1,0 +1,47 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <!--  기본 색상 및 폰트 정의  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Fonts.xaml" />
+
+        <!--  버튼 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_Default.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_Outline.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_OvalArrow.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_HalfMoon.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_Icon.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_ActionText.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Button_Toggle.xaml" />
+
+        <!--  텍스트블록 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/StatusBadgeStyle.xaml" />
+
+        <!--  텍스트박스 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/TextBox_Default.xaml" />
+
+        <!--  콤보박스 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/ComboBox_Default.xaml" />
+
+        <!--  체크박스 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/CheckBox_Default.xaml" />
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/CheckBox_Icon.xaml" />
+
+        <!--  라디오버튼 스타일  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/RadioButton_Default.xaml" />
+
+        <!--  컨텍스트메뉴  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/ContextMenu_Default.xaml" />
+
+        <!--  익스팬더  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Expander.xaml" />
+
+        <!--  스크롤  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/ScrollViewer_Default.xaml" />
+
+        <!--  달력  -->
+        <ResourceDictionary Source="/UserControlsLib;component/Themes/Controls/Calendar_Default.xaml" />
+
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

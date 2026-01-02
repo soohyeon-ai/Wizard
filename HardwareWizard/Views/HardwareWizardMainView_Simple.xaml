@@ -1,0 +1,93 @@
+<UserControl x:Class="HardwareWizard.Views.HardwareWizardMainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:views="clr-namespace:HardwareWizard.Views"
+             mc:Ignorable="d" 
+             Background="#EEEEEE">
+    
+    <!-- 
+    ═══════════════════════════════════════════════════════════════
+    HardwareWizardMainView (간소화 버전)
+    UserControl 구조로 분리된 깔끔한 메인 뷰
+    ═══════════════════════════════════════════════════════════════
+    -->
+    
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- 1. NAVIGATION SIDEBAR (왼쪽)                              -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <views:NavigationSidebar Grid.Column="0"/>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- 2. CENTER CONTENT (중앙 - Selector + List)               -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <Border Grid.Column="2" 
+                Background="{StaticResource White}"
+                BorderBrush="{StaticResource Gray300}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" 
+                        Padding="24" 
+                        BorderBrush="{StaticResource Gray300}" 
+                        BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SelectedHardwareType, Mode=OneWay}" 
+                                 Style="{StaticResource Titleh5}"/>
+                        <TextBlock Text="사용할 하드웨어를 선택하고 개수를 지정하세요" 
+                                 Style="{StaticResource SubTitle2}"
+                                 Foreground="{StaticResource Gray500}"
+                                 Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Content: Selector + List -->
+                <ScrollViewer Grid.Row="1" 
+                            VerticalScrollBarVisibility="Auto"
+                            Padding="24">
+                    <StackPanel>
+                        <!-- TODO: HardwareSelector와 HardwareList도 UserControl로 분리 가능 -->
+                        <TextBlock Text="[여기에 HardwareSelector와 HardwareList 배치]"
+                                 Style="{StaticResource Body1}"
+                                 Foreground="{StaticResource Gray500}"
+                                 HorizontalAlignment="Center"
+                                 Margin="0,100,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- 3. RIGHT PANEL (오른쪽 - EmptyState OR Setting)          -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="4" Width="350">
+            
+            <!-- Empty State (하드웨어 선택 안됨) -->
+            <views:EmptyStateView 
+                Visibility="{Binding SelectedHardware, 
+                    Converter={StaticResource NullToInverseVisibilityConverter}}"/>
+            
+            <!-- Setting View (하드웨어 선택됨) -->
+            <views:HardwareSettingView 
+                Visibility="{Binding SelectedHardware, 
+                    Converter={StaticResource NullToVisibilityConverter}}"/>
+        </Grid>
+    </Grid>
+</UserControl>
+

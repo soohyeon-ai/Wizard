@@ -1,0 +1,206 @@
+<UserControl x:Class="HardwareWizard.Views.HardwareSelectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:UserControlsLib.Controls;assembly=UserControlsLib"
+             mc:Ignorable="d">
+    
+    <!-- HardwareSelectionView: 중앙 하드웨어 선택 섹션 -->
+    <Border Style="{StaticResource CardStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" 
+                    Padding="24" 
+                    BorderBrush="{StaticResource Gray400}" 
+                    BorderThickness="0,0,0,0.8">
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedHardwareType}" 
+                             Style="{StaticResource Titleh5}"/>
+                    <TextBlock Text="사용할 하드웨어를 선택하고 개수를 지정하세요" 
+                             Style="{StaticResource SubTitle2}"
+                             Foreground="{StaticResource Gray500}"
+                             Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Content: Selector + List -->
+            <ScrollViewer Grid.Row="1" 
+                        VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24,24,18,24">
+                    
+                    <!-- ===== Hardware Selector ===== -->
+                    <Border Style="{StaticResource CardStyle}" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="하드웨어 선택" 
+                                     Style="{StaticResource Titleh5}"
+                                     Margin="0,0,0,24"/>
+
+                            <!-- Hardware Options List -->
+                            <ItemsControl ItemsSource="{Binding HardwareOptions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="95"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <CheckBox Grid.Column="0" 
+                                                    Style="{StaticResource Checkbox_default}"
+                                                    IsChecked="{Binding IsChecked}"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,12,0"/>
+
+                                            <TextBlock Grid.Column="1" 
+                                                     Text="{Binding Name}"
+                                                     Style="{StaticResource Body2}"
+                                                     VerticalAlignment="Center"
+                                                     Margin="0,0,12,0"/>
+
+                                            <ComboBox Grid.Column="2" 
+                                                    Style="{StaticResource ComboBoxToggleButton_default}"
+                                                    ItemsSource="{Binding Versions}"
+                                                    SelectedItem="{Binding SelectedVersion}"
+                                                    IsEnabled="{Binding IsChecked}"
+                                                    Height="28"
+                                                    Margin="0,0,12,0"
+                                                    Background="{StaticResource White}"
+                                                    BorderBrush="{StaticResource Gray400}"/>
+
+                                            <controls:NumericUpDown Grid.Column="3" 
+                                                                  Height="28"
+                                                                  MinWidth="60"
+                                                                  HorizontalAlignment="Left"
+                                                                  VerticalAlignment="Center"
+                                                                  Value="{Binding Quantity, Mode=TwoWay}"
+                                                                  IsEnabled="{Binding IsChecked}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Button Content="확인" 
+                                  Style="{StaticResource ButtonDefaultLavender}"
+                                  Command="{Binding AddHardwareCommand}"
+                                  HorizontalAlignment="Stretch"
+                                  Height="34"
+                                  Margin="0,16,0,0">
+                                <Button.Tag>
+                                    <Path Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          Data="M8 3.5V12.5 M3.5 8H12.5"
+                                          Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                          StrokeThickness="1.5"/>
+                                </Button.Tag>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ===== Hardware List ===== -->
+                    <Border Style="{StaticResource CardStyle}" Margin="0,24,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- List Header -->
+                            <Border Grid.Row="0" 
+                                    Padding="16" 
+                                    BorderBrush="{StaticResource Gray400}" 
+                                    BorderThickness="0,0,0,0.8">
+                                <Grid>
+                                    <TextBlock Text="추가된 하드웨어 목록" 
+                                             Style="{StaticResource Titleh5}"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Style="{StaticResource Body2}"
+                                                     Foreground="{StaticResource Gray500}">
+                                                <Run Text="{Binding FilteredHardwareList.Count, Mode=OneWay}"/>
+                                                <Run Text="개 항목"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- List Items -->
+                            <ItemsControl Grid.Row="1" ItemsSource="{Binding FilteredHardwareList}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource HardwareListItemStyle}">
+                                            <Border.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" 
+                                                            Command="{Binding DataContext.SelectHardwareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"/>
+                                            </Border.InputBindings>
+                                            
+                                            <Grid VerticalAlignment="Center">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Style="{StaticResource BadgeDefault}" Margin="0,0,8,0">
+                                                            <TextBlock Style="{StaticResource BadgeTextDefault}">
+                                                                <Run Text="#"/>
+                                                                <Run Text="{Binding TypeIndex}"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                        <TextBlock Style="{StaticResource SubTitle2}" VerticalAlignment="Center">
+                                                            <Run Text="ID : "/>
+                                                            <Run Text="{Binding Name}"/>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                    <TextBlock Style="{StaticResource Body3}"
+                                                             Foreground="{StaticResource Gray500}"
+                                                             Margin="0,4,0,0">
+                                                        <Run Text="Version: "/>
+                                                        <Run Text="{Binding Version}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <Button Grid.Column="1" VerticalAlignment="Center" 
+                                                      Background="Transparent"
+                                                      BorderThickness="0"
+                                                      Width="32" Height="32"
+                                                      Command="{Binding DataContext.DeleteHardwareCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                      CommandParameter="{Binding}">
+                                                    <Image Source="/Assets/Icons/delete_ default.png.png" 
+                                                           Width="16" Height="16"/>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Empty State -->
+                            <Border Grid.Row="1" 
+                                    Background="Transparent"
+                                    Padding="33"
+                                    Visibility="{Binding FilteredHardwareList.Count, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}}">
+                                <TextBlock Text="추가된 하드웨어가 없습니다"
+                                         Style="{StaticResource Body2}"
+                                         Foreground="{StaticResource Gray500}"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>
+

@@ -1,0 +1,74 @@
+﻿<UserControl x:Class="UserControlsLib.Controls.LabeledComboBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helper="clr-namespace:UserControlsLib.Helpers"
+             x:Name="root">
+    <UserControl.Resources>
+        <!-- 아래 배치 템플릿 -->
+        <DataTemplate x:Key="BottomTemplate">
+            <StackPanel>
+                <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                    <TextBlock Text="{Binding Label, ElementName=root}"
+                               Style="{StaticResource Body2}"
+                               FontSize="{Binding LabelFontSize, ElementName=root}"
+                               FontWeight="{Binding LabelFontWeight, ElementName=root}"
+                               HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"
+                               VerticalAlignment="{Binding LabelVerticalAlignment, ElementName=root}"/>
+                    <TextBlock Text="{Binding SubLabel, ElementName=root}"
+                               Style="{StaticResource Body2}"
+                               Foreground="Gray"
+                               VerticalAlignment="Center"
+                               Margin="5,0,0,0"
+                               DockPanel.Dock="Right"/>
+                </DockPanel>
+
+                <ComboBox Style="{StaticResource ComboBoxDefault}"
+                          ItemsSource="{Binding ItemsSource, ElementName=root}"
+                          SelectedItem="{Binding SelectedItem, ElementName=root, Mode=TwoWay}"
+                          VerticalAlignment="{Binding ComboBoxVerticalAlignment, ElementName=root}"
+                          helper:ComboBoxHelper.IsInvalid="{Binding IsInvalid, ElementName=root}"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- 오른쪽 배치 템플릿 -->
+        <DataTemplate x:Key="RightTemplate">
+            <DockPanel>
+                <StackPanel Orientation="Vertical"
+                            VerticalAlignment="{Binding LabelVerticalAlignment, ElementName=root}"
+                            Margin="0,0,5,0">
+                    <TextBlock Text="{Binding Label, ElementName=root}"
+                               Style="{StaticResource Body2}"
+                               FontSize="{Binding LabelFontSize, ElementName=root}"
+                               FontWeight="{Binding LabelFontWeight, ElementName=root}"
+                               HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"/>
+                    <TextBlock Text="{Binding SubLabel, ElementName=root}"
+                               Style="{StaticResource Body2}"
+                               FontSize="10"
+                               Foreground="Gray"
+                               HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"/>
+                </StackPanel>
+
+                <ComboBox Style="{StaticResource ComboBoxDefault}"
+                          ItemsSource="{Binding ItemsSource, ElementName=root}"
+                          SelectedItem="{Binding SelectedItem, ElementName=root, Mode=TwoWay}"
+                          Width="{Binding ComboBoxWidth, ElementName=root}"
+                          Height="{Binding ComboBoxHeight, ElementName=root}"
+                          VerticalAlignment="{Binding ComboBoxVerticalAlignment, ElementName=root}"
+                          helper:ComboBoxHelper.IsInvalid="{Binding IsInvalid, ElementName=root}"/>
+            </DockPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ContentControl>
+        <ContentControl.Style>
+            <Style TargetType="ContentControl">
+                <Setter Property="ContentTemplate" Value="{StaticResource BottomTemplate}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ComboBoxPosition, ElementName=root}" Value="Right">
+                        <Setter Property="ContentTemplate" Value="{StaticResource RightTemplate}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ContentControl.Style>
+    </ContentControl>
+</UserControl>

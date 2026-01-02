@@ -1,0 +1,150 @@
+﻿<UserControl
+	x:Class="UserControlsLib.Controls.LabeledTextBox"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:helper="clr-namespace:UserControlsLib.Helpers"
+	xmlns:local="clr-namespace:UserControlsLib.Converters"
+	x:Name="root">
+	<UserControl.Resources>
+		<!--  Converter 등록  -->
+		<local:TextAndFocusToVisibilityConverter x:Key="TextAndFocusToVisibilityConverter" />
+
+		<!--  Bottom 구조 템플릿  -->
+		<DataTemplate x:Key="BottomTemplate">
+			<StackPanel>
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+
+					<!--  Label  -->
+					<TextBlock
+						Margin="0,0,0,5"
+						HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"
+						VerticalAlignment="Center"
+						Foreground="{DynamicResource Gray600}"
+						Text="{Binding Label, ElementName=root}">
+						<TextBlock.Style>
+							<Style BasedOn="{StaticResource Body2}" TargetType="TextBlock">
+								<Setter Property="FontSize" Value="{Binding LabelFontSize, ElementName=root}" />
+								<Setter Property="FontWeight" Value="{Binding LabelFontWeight, ElementName=root}" />
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+
+					<!--  SubLabel  -->
+					<TextBlock
+						Grid.Column="1"
+						Margin="5,0,0,0"
+						HorizontalAlignment="Right"
+						VerticalAlignment="Center"
+						Foreground="{DynamicResource Gray200}"
+						Style="{StaticResource Body3}"
+						Text="{Binding SubLabel, ElementName=root}" />
+				</Grid>
+
+				<Grid>
+					<!--  TextBox  -->
+					<TextBox
+						x:Name="textBox" 
+						Height="{Binding TextBoxHeight, ElementName=root}"
+						HorizontalAlignment="Stretch"
+						AcceptsReturn="True"
+						Foreground="{DynamicResource {Binding TextColor, ElementName=root}}"
+						Style="{StaticResource TextBoxDefault}"
+						Text="{Binding Text, ElementName=root, Mode=TwoWay}"
+						TextWrapping="Wrap"
+						VerticalScrollBarVisibility="Auto" />
+
+					<!--  Placeholder  -->
+					<TextBlock
+						Margin="6,2,0,0"
+						VerticalAlignment="Center"
+						Foreground="{StaticResource Gray400}"
+						IsHitTestVisible="False"
+						Style="{StaticResource SubTitle2}"
+						Text="{Binding PlaceholderText, ElementName=root}">
+						<TextBlock.Visibility>
+							<MultiBinding Converter="{StaticResource TextAndFocusToVisibilityConverter}">
+								<Binding ElementName="textBox" Path="Text" />
+								<Binding ElementName="textBox" Path="IsKeyboardFocused" />
+							</MultiBinding>
+						</TextBlock.Visibility>
+					</TextBlock>
+				</Grid>
+			</StackPanel>
+		</DataTemplate>
+
+		<!--  Right 구조 템플릿  -->
+		<DataTemplate x:Key="RightTemplate">
+			<Grid VerticalAlignment="Center">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto" />
+					<ColumnDefinition Width="*" />
+				</Grid.ColumnDefinitions>
+
+				<!--  Label + SubLabel을 정확히 높이 맞추기  -->
+				<Grid
+					Grid.Column="0"
+					Height="{Binding TextBoxHeight, ElementName=root}"
+					Margin="0,0,5,0"
+					VerticalAlignment="Center">
+					<Grid.RowDefinitions>
+						<RowDefinition Height="*" />
+						<RowDefinition Height="*" />
+					</Grid.RowDefinitions>
+
+					<TextBlock
+						Grid.Row="0"
+						HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"
+						VerticalAlignment="{Binding LabelVerticalAlignment, ElementName=root}"
+						Foreground="{DynamicResource Gray800}"
+						Text="{Binding Label, ElementName=root}">
+						<TextBlock.Style>
+							<Style BasedOn="{StaticResource Body2}" TargetType="TextBlock">
+								<Setter Property="FontSize" Value="{Binding LabelFontSize, ElementName=root}" />
+								<Setter Property="FontWeight" Value="{Binding LabelFontWeight, ElementName=root}" />
+							</Style>
+						</TextBlock.Style>
+					</TextBlock>
+
+					<TextBlock
+						Grid.Row="1"
+						HorizontalAlignment="{Binding LabelAlignment, ElementName=root}"
+						VerticalAlignment="{Binding LabelVerticalAlignment, ElementName=root}"
+						Foreground="{DynamicResource Gray200}"
+						Style="{StaticResource Body3}"
+						Text="{Binding SubLabel, ElementName=root}" />
+				</Grid>
+
+				<!--  텍스트박스 영역  -->
+				<Grid Grid.Column="1">
+					<TextBox
+						x:Name="textBox"
+						Width="{Binding TextBoxWidth, ElementName=root}"
+						Height="{Binding TextBoxHeight, ElementName=root}"
+						HorizontalAlignment="Stretch"
+						Foreground="{DynamicResource {Binding TextColor, ElementName=root}}"
+						Style="{StaticResource TextBoxDefault}"
+						Text="{Binding Text, ElementName=root, Mode=TwoWay}" />
+				</Grid>
+			</Grid>
+		</DataTemplate>
+
+	</UserControl.Resources>
+
+	<!--  ContentControl으로 템플릿 선택  -->
+	<ContentControl>
+		<ContentControl.Style>
+			<Style TargetType="ContentControl">
+				<Setter Property="ContentTemplate" Value="{StaticResource BottomTemplate}" />
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding TextBoxPosition, ElementName=root}" Value="Right">
+						<Setter Property="ContentTemplate" Value="{StaticResource RightTemplate}" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ContentControl.Style>
+	</ContentControl>
+</UserControl>

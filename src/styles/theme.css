@@ -1,0 +1,330 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  /* Typography variables */
+  --text-h1: 25px;
+  --text-h2: 23px;
+  --text-h3: 20px;
+  --text-h4: 18px;
+  --text-h5: 15px;
+  --text-subtitle2: 12px;
+  --text-base: 13px;
+  --text-sm: 12px;
+  --text-body2: 11px;
+  --text-body3: 10px;
+  
+  /* Font weight variables */
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  
+  /* The default background color for the application. */
+  --background: rgba(255, 255, 255, 1);
+  /* The default color for elements or text that appears on top of the background. */
+  --foreground: rgba(66, 66, 66, 1);
+  /* The background color for cards, modals, and other containers. */
+  --card: rgba(255, 255, 255, 1);
+  /* The default color for text or elements that appear on top of cards, modals and other background containers. */
+  --card-foreground: rgba(66, 66, 66, 1);
+  /* The background color for dropdowns and tooltips. */
+  --popover: rgba(255, 255, 255, 1);
+  /* The default color for text or elements that appear on top of dropdowns and tooltips. */
+  --popover-foreground: rgba(66, 66, 66, 1);
+  /* The primary color used for buttons, links, and other interactive elements. */
+  --primary: rgba(93, 37, 208, 1);
+  /* The default color for text or elements that appear on top of primary colored elements. */
+  --primary-foreground: rgba(255, 255, 255, 1);
+  /* The secondary color used for secondary(but NOT-DESTRUCTIVE) buttons and interactive elements. */
+  --secondary: rgba(244, 239, 255, 1);
+  /* The default color for text or elements that appear on top of secondary colored elements. */
+  --secondary-foreground: rgba(133, 92, 220, 1);
+  /* The muted color used for less prominent elements, such as disabled buttons or disabled text. */
+  --muted: rgba(238, 238, 238, 1);
+  /* The default color for text or elements that appear on top of muted colored elements. */
+  --muted-foreground: rgba(97, 97, 97, 1);
+  /* Gray500 color for secondary text and disabled states. */
+  --gray-500: rgba(158, 158, 158, 1);
+  /* Gray800 color for titles and headings. */
+  --gray-800: rgba(66, 66, 66, 1);
+  /* The accent color used for highlights, links, and other interactive elements. */
+  --accent: rgba(113, 64, 214, 1);
+  /* The default color for text or elements that appear on top of accent colored elements. */
+  --accent-foreground: rgba(255, 255, 255, 1);
+  /* The color used for background in destructive actions, such as delete buttons or error messages. */
+  --destructive: rgba(255, 238, 238, 1);
+  /* The default color for text or elements that appear on top of destructive colored elements. */
+  --destructive-foreground: rgba(244, 67, 54, 1);
+  /* The default border color for elements such as inputs, buttons, and other containers. */
+  --border: rgba(224, 224, 224, 1);
+  /* The default background color for input fields once the text has been filled. Should be either transparent or match the input-background. */
+  --input: rgba(245, 245, 245, 1);
+  /* The default background color for input fields, text areas, and other input elements. */
+  --input-background: rgba(245, 245, 245, 1);
+  /* The color for focus rings, outlines, and other focus indicators. */
+  --ring: rgba(93, 37, 208, 1);
+  /* Shadow for small elevations, such as cards or modals. */
+  --elevation-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  /* The color for chart elements, such as a bar or line in a chart. */
+  --chart-1: rgba(93, 37, 208, 1);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-2: rgba(133, 92, 220, 1);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-3: rgba(174, 146, 232, 1);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-4: rgba(214, 200, 243, 1);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-5: rgba(235, 228, 249, 1);
+  /* The default border radius for elements such as buttons, cards, and other containers. */
+  --radius: 2px;
+  /* The border radius for input elements. */
+  --radius-input: 3px;
+  /* The border radius for toggle elements. */
+  --radius-toggle: 14px;
+  /* The border radius for scrollbar elements. */
+  --radius-scrollbar: 4px;
+  /* The background color for sidebars, navigation menus, and other persistent elements. */
+  --sidebar: rgba(26, 27, 52, 1);
+  /* The default color for text or elements that appear on top of sidebars, navigation menus, and other persistent elements. */
+  --sidebar-foreground: rgba(255, 255, 255, 1);
+  /* The primary color used for buttons, links, and other interactive elements in sidebars and navigation menus. */
+  --sidebar-primary: rgba(55, 56, 77, 1);
+  /* The default color for text or elements that appear on top of primary colored elements in sidebars and navigation menus. */
+  --sidebar-primary-foreground: rgba(255, 255, 255, 1);
+  /* The accent color used for highlights, links, and other interactive elements in sidebars and navigation menus. */
+  --sidebar-accent: rgba(93, 37, 208, 1);
+  /* The default color for text or elements that appear on top of accent colored elements in sidebars and navigation menus. */
+  --sidebar-accent-foreground: rgba(255, 255, 255, 1);
+  /* The default border color for elements in sidebars and navigation menus. */
+  --sidebar-border: rgba(83, 84, 103, 1);
+  /* The default color for focus rings, outlines, and other focus indicators in sidebars and navigation menus. */
+  --sidebar-ring: rgba(93, 37, 208, 1);
+}
+
+.dark {
+  --background: rgba(26, 27, 52, 1);
+  --foreground: rgba(255, 255, 255, 1);
+  --card: rgba(26, 27, 52, 1);
+  --card-foreground: rgba(255, 255, 255, 1);
+  --popover: rgba(26, 27, 52, 1);
+  --popover-foreground: rgba(255, 255, 255, 1);
+  --primary: rgba(133, 92, 220, 1);
+  --primary-foreground: rgba(255, 255, 255, 1);
+  --secondary: rgba(55, 56, 77, 1);
+  --secondary-foreground: rgba(255, 255, 255, 1);
+  --muted: rgba(55, 56, 77, 1);
+  --muted-foreground: rgba(174, 146, 232, 1);
+  --accent: rgba(113, 64, 214, 1);
+  --accent-foreground: rgba(255, 255, 255, 1);
+  --destructive: rgba(55, 56, 77, 1);
+  --destructive-foreground: rgba(244, 67, 54, 1);
+  --border: rgba(83, 84, 103, 1);
+  --input: rgba(55, 56, 77, 1);
+  --ring: rgba(133, 92, 220, 1);
+  --chart-1: rgba(133, 92, 220, 1);
+  --chart-2: rgba(174, 146, 232, 1);
+  --chart-3: rgba(214, 200, 243, 1);
+  --chart-4: rgba(235, 228, 249, 1);
+  --chart-5: rgba(93, 37, 208, 1);
+  --sidebar: rgba(26, 27, 52, 1);
+  --sidebar-foreground: rgba(255, 255, 255, 1);
+  --sidebar-primary: rgba(133, 92, 220, 1);
+  --sidebar-primary-foreground: rgba(255, 255, 255, 1);
+  --sidebar-accent: rgba(113, 64, 214, 1);
+  --sidebar-accent-foreground: rgba(255, 255, 255, 1);
+  --sidebar-border: rgba(83, 84, 103, 1);
+  --sidebar-ring: rgba(133, 92, 220, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-gray-500: var(--gray-500);
+  --color-gray-800: var(--gray-800);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-input);
+  --radius-xl: var(--radius-scrollbar);
+  --radius-2xl: var(--radius-toggle);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-elevation-sm: var(--elevation-sm);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-h1);
+      font-weight: var(--font-weight-bold);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-h2);
+      font-weight: var(--font-weight-bold);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-h3);
+      font-weight: var(--font-weight-semibold);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-h4);
+      font-weight: var(--font-weight-semibold);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    h5 {
+      font-size: var(--text-h5);
+      font-weight: var(--font-weight-semibold);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    select {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Select and option styling */
+@layer base {
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%239E9E9E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+  }
+
+  select option {
+    background-color: var(--color-card);
+    color: var(--color-gray-500);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    padding: 8px 12px;
+  }
+
+  select option:checked,
+  select option:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom Scrollbar Styling */
+@layer base {
+  /* For Webkit browsers (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-scrollbar);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gray-500);
+  }
+
+  /* For Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}

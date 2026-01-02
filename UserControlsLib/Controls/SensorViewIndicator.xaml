@@ -1,0 +1,66 @@
+﻿<UserControl
+	x:Class="UserControlsLib.Controls.SensorViewIndicator"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	x:Name="root"
+	Width="Auto"
+	Height="Auto">
+
+	<UserControl.Resources>
+		<!--  공통 스타일  -->
+		<Style
+			x:Key="SensorLabelStyle"
+			BasedOn="{StaticResource SubTitle2}"
+			TargetType="TextBlock">
+			<Setter Property="Foreground" Value="{StaticResource Gray700}" />
+			<Setter Property="Margin" Value="{Binding LabelMargin, ElementName=root}" />
+			<Setter Property="TextAlignment" Value="{Binding LabelTextAlignment, ElementName=root}" />
+		</Style>
+
+		<!--  세로 배치 템플릿  -->
+		<DataTemplate x:Key="SeroTemplate">
+			<StackPanel
+				HorizontalAlignment="Center"
+				VerticalAlignment="Center"
+				Orientation="Vertical">
+				<Ellipse
+					Width="{Binding EllipseWidth, ElementName=root}"
+					Height="{Binding EllipseHeight, ElementName=root}"
+					Fill="{Binding Fill, ElementName=root}" />
+				<TextBlock Style="{StaticResource SensorLabelStyle}" Text="{Binding Label, ElementName=root}" />
+			</StackPanel>
+		</DataTemplate>
+
+		<!--  가로 배치 템플릿  -->
+		<DataTemplate x:Key="GaroTemplate">
+			<StackPanel
+				HorizontalAlignment="Center"
+				VerticalAlignment="Center"
+				Orientation="Horizontal">
+				<Ellipse
+					Width="{Binding EllipseWidth, ElementName=root}"
+					Height="{Binding EllipseHeight, ElementName=root}"
+					Fill="{Binding Fill, ElementName=root}" />
+				<TextBlock Style="{StaticResource SensorLabelStyle}" Text="{Binding Label, ElementName=root}" />
+			</StackPanel>
+		</DataTemplate>
+	</UserControl.Resources>
+
+	<Grid>
+		<ContentControl>
+			<ContentControl.Style>
+				<Style TargetType="ContentControl">
+					<Setter Property="ContentTemplate" Value="{StaticResource SeroTemplate}" />
+					<Style.Triggers>
+						<DataTrigger Binding="{Binding IndicatorPosition, ElementName=root}" Value="Garo">
+							<Setter Property="ContentTemplate" Value="{StaticResource GaroTemplate}" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding IndicatorPosition, ElementName=root}" Value="Sero">
+							<Setter Property="ContentTemplate" Value="{StaticResource SeroTemplate}" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</ContentControl.Style>
+		</ContentControl>
+	</Grid>
+</UserControl>

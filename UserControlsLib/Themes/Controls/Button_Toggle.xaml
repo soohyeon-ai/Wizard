@@ -1,0 +1,57 @@
+<ResourceDictionary
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:helper="clr-namespace:UserControlsLib.Helpers;assembly=UserControlsLib">
+	<Style x:Key="ToggleButtonStyle" TargetType="ToggleButton">
+		<Setter Property="Background" Value="White" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Machine100}" />
+		<Setter Property="BorderThickness" Value="0.5" />
+		<Setter Property="Foreground" Value="{DynamicResource Machine300}" />
+		<Setter Property="Padding" Value="0,7" />
+		<Setter Property="FontFamily" Value="{DynamicResource ButtonFontFamily}" />
+		<Setter Property="Cursor" Value="Hand" />
+		<Setter Property="SnapsToDevicePixels" Value="True" />
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="ToggleButton">
+					<Border
+						x:Name="border"
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="2">
+						<StackPanel
+							HorizontalAlignment="Center"
+							VerticalAlignment="Center"
+							Orientation="Horizontal">
+							<!--  아이콘: Tag로 전달받음  -->
+							<ContentPresenter
+								Width="{Binding (helper:ButtonHelper.IconWidth), RelativeSource={RelativeSource TemplatedParent}}"
+								Height="{Binding (helper:ButtonHelper.IconHeight), RelativeSource={RelativeSource TemplatedParent}}"
+								Margin="0,0,8,0"
+								VerticalAlignment="Center"
+								Content="{TemplateBinding Tag}" />
+							<!--  텍스트: 상태에 따라 전환  -->
+							<TextBlock
+								x:Name="stateText"
+								VerticalAlignment="Center"
+								Foreground="{TemplateBinding Foreground}"
+								Text="{Binding (helper:ButtonHelper.OffText), RelativeSource={RelativeSource TemplatedParent}}" />
+						</StackPanel>
+					</Border>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsChecked" Value="True">
+							<Setter TargetName="border" Property="Background" Value="{DynamicResource Machine50}" />
+							<Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Machine200}" />
+							<Setter TargetName="stateText" Property="Text" Value="{Binding (helper:ButtonHelper.OnText), RelativeSource={RelativeSource TemplatedParent}}" />
+						</Trigger>
+						<Trigger Property="IsChecked" Value="False">
+							<Setter TargetName="stateText" Property="Text" Value="{Binding (helper:ButtonHelper.OffText), RelativeSource={RelativeSource TemplatedParent}}" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>  

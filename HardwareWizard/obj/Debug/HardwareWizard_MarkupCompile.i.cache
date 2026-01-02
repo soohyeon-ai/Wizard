@@ -1,0 +1,20 @@
+﻿HardwareWizard
+
+
+winexe
+C#
+.cs
+C:\Users\soohyeon\Downloads\Wizard Hardware Setup\HardwareWizard\obj\Debug\
+HardwareWizard
+none
+false
+DEBUG;TRACE
+C:\Users\soohyeon\Downloads\Wizard Hardware Setup\HardwareWizard\App.xaml
+7-1162284842
+
+171988567202
+14115030009
+MainWindow.xaml;Views\HardwareWizardMainView.xaml;Views\EmptyStateView.xaml;Views\HardwareSettingView.xaml;Views\NavigationSidebar.xaml;Views\HardwareSelectionView.xaml;Views\ConfigPanelView.xaml;
+
+True
+

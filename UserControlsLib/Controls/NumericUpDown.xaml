@@ -1,0 +1,86 @@
+﻿<UserControl
+	x:Class="UserControlsLib.Controls.NumericUpDown"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:local="clr-namespace:UserControlsLib.Controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	d:DesignHeight="32"
+	d:DesignWidth="120"
+	mc:Ignorable="d">
+	<Border
+		x:Name="PART_Border"
+		Background="{StaticResource Gray100}"
+		BorderBrush="{StaticResource Gray400}"
+		BorderThickness="1"
+		CornerRadius="2">
+		<Grid>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="24" />
+			</Grid.ColumnDefinitions>
+			<TextBox
+				x:Name="PART_TextBox"
+				Grid.Column="0"
+				Margin="10,0"
+				HorizontalContentAlignment="Left"
+				VerticalContentAlignment="Center"
+				Background="Transparent"
+				BorderThickness="0"
+				FontFamily="{StaticResource ButtonFontFamily}"
+				Foreground="{StaticResource Gray700}" />
+			<Grid Grid.Column="1">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="*" />
+					<RowDefinition Height="*" />
+				</Grid.RowDefinitions>
+				<Button
+					x:Name="PART_UpButton"
+					Grid.Row="0"
+					Background="Transparent"
+					BorderThickness="0"
+					Style="{StaticResource {x:Type Button}}">
+					<Button.Template>
+						<ControlTemplate TargetType="Button">
+							<Border
+								Background="{TemplateBinding Background}"
+								BorderBrush="{TemplateBinding BorderBrush}"
+								BorderThickness="{TemplateBinding BorderThickness}">
+								<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+							</Border>
+						</ControlTemplate>
+					</Button.Template>
+					<Path
+						Width="7.75"
+						Height="4.29"
+						Data="M141.923 103.663L130.925 114L79.9615 66.1019L28.9982 114L18 103.663L79.9615 45.4286L141.923 103.663Z"
+						Fill="#9E9E9E"
+						Stretch="Uniform" />
+				</Button>
+				<Button
+					x:Name="PART_DownButton"
+					Grid.Row="1"
+					Background="Transparent"
+					BorderThickness="0"
+					Style="{StaticResource {x:Type Button}}">
+					<Button.Template>
+						<ControlTemplate TargetType="Button">
+							<Border
+								Background="{TemplateBinding Background}"
+								BorderBrush="{TemplateBinding BorderBrush}"
+								BorderThickness="{TemplateBinding BorderThickness}">
+								<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+							</Border>
+						</ControlTemplate>
+					</Button.Template>
+					<Path
+						Width="7.75"
+						Height="4.29"
+						Data="M18.0769 56.3367L29.0751 46L80.0385 93.8981L131.002 46L142 56.3367L80.0385 114.571L18.0769 56.3367Z"
+						Fill="#9E9E9E"
+						Stretch="Uniform" />
+				</Button>
+			</Grid>
+		</Grid>
+	</Border>
+</UserControl>

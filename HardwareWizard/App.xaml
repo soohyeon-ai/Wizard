@@ -1,0 +1,40 @@
+<Application x:Class="HardwareWizard.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:HardwareWizard.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- UserControlsLib1 전역 리소스 로드 -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/Button_Default.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/Button_Secondary.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/CheckBox_Default.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/TextBox_Default.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/ComboBox_Default.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/RadioButton_Navigation.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/Border_Card.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/ScrollViewer_Default.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/UserControlsLib;component/Themes/Controls/Badge_Default.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Converters -->
+            <converters:CountToVisibilityConverter x:Key="CountToVisibilityConverter"/>
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+            <converters:NullToInverseVisibilityConverter x:Key="NullToInverseVisibilityConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            
+            <!-- Style Aliases for backward compatibility -->
+            <Style x:Key="Button_Pu" TargetType="Button" BasedOn="{StaticResource ButtonDefault}"/>
+            <Style x:Key="RoundedTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource TextBoxDefault}"/>
+            <Style x:Key="Checkbox_default" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxDefault}"/>
+            <Style x:Key="ComboBoxToggleButton_default" TargetType="ComboBox" BasedOn="{StaticResource ComboBoxDefault}"/>
+            
+            <!-- Global ScrollViewer Style -->
+            <Style TargetType="ScrollViewer" BasedOn="{StaticResource ScrollViewerDefault}"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+

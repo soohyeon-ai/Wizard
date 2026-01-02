@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- .NET SDK 기본 동작 비활성화 -->
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Platforms>AnyCPU;x64</Platforms> 
+    <!-- <EnableDefaultResourceItems>false</EnableDefaultResourceItems> -->
+  </PropertyGroup>
+
+  <!-- ItemGroup 순서 조정 및 정리 -->
+
+  <ItemGroup>
+    <!-- 프로젝트 내 모든 XAML 파일을 Page로 포함 (obj, bin 폴더 제외) -->
+    <Page Include="**\*.xaml" Exclude="obj\**\*;bin\**\*">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <!-- 모든 .cs 파일을 Compile 항목으로 포함 (obj, bin 폴더 제외) -->
+    <Compile Include="**\*.cs" Exclude="obj\**\*;bin\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Assets 폴더의 모든 파일을 Resource로 포함 (하위 폴더 포함) -->
+    <Resource Include="Assets\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Icons\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Update="Assets\Icons\logo3.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <!-- ItemGroup for specific Compile Updates removed as Compile Include="**/*.cs" covers them -->
+
+</Project>

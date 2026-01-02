@@ -1,0 +1,37 @@
+<UserControl
+	x:Class="UserControlsLib.Controls.DateTimeFilterButton"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:helper="clr-namespace:UserControlsLib.Helpers"
+	xmlns:local="clr-namespace:UserControlsLib.Controls"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	mc:Ignorable="d">
+	<Grid>
+		<Button
+			x:Name="dateTimeButton"
+			helper:ButtonHelper.HoverIconSource="/UserControlsLib;component/Assets/Icons/calendarhover_calendaricon_purple.png"
+			helper:ButtonHelper.IconPosition="Left"
+			helper:ButtonHelper.IconSource="/UserControlsLib;component/Assets/Icons/calendar_calendaricon_gray.png"
+			helper:ButtonHelper.StretchIcon="True"
+			Click="DateTimeButton_Click"
+			Cursor=""
+			Style="{StaticResource ButtonOutlineGray}" />
+
+		<Popup
+			x:Name="calendarPopup"
+			AllowsTransparency="True"
+			IsOpen="False"
+			Placement="Bottom"
+			PlacementTarget="{Binding ElementName=dateTimeButton}"
+			StaysOpen="False">
+			<Border
+				Background="White"
+				BorderBrush="{StaticResource Gray300}"
+				BorderThickness="1"
+				CornerRadius="4">
+				<local:CalendarWithDayTime x:Name="calendarControl" />
+			</Border>
+		</Popup>
+	</Grid>
+</UserControl> 

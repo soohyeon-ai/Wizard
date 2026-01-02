@@ -1,0 +1,5 @@
+├── Themes/                   ← 전역 스타일, 브러시, 템플릿
+│   ├── Global.xaml           ← 전체 앱 진입점에서 merge되는 통합 딕셔너리
+│   ├── Colors.xaml           ← 모든 색상 정의 (ex. Machine500, Gray300 등)
+│   ├── Fonts.xaml            ← 폰트 정의 (ex. Title, SubTitle 등)
+│   └── Controls/             ← 컨트롤별 Style 및 Template

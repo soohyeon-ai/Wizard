@@ -1,0 +1,179 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:helper="clr-namespace:UserControlsLib.Helpers">
+
+    <Style x:Key="ButtonOvalArrow" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource ButtonFontFamily}"/>
+        <Setter Property="FontSize" Value="{DynamicResource ButtonFontSize}"/>
+        <!-- 기본 크기 및 시각적 속성 설정 -->
+        <Setter Property="MinWidth" Value="40"/>
+        <Setter Property="MinHeight" Value="25"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Width" Value="Auto"/>
+        <!-- 기본 상태 (Enabled) 색상 -->
+        <Setter Property="Background" Value="{DynamicResource White}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Gray300}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Gray600}"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12"
+                            Padding="{TemplateBinding Padding}">
+
+                        <StackPanel x:Name="PART_ContentPanel"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    SnapsToDevicePixels="True">
+
+                            <Image x:Name="PART_Icon"
+                                   Stretch="Uniform"
+                                   Source="{Binding Path=(helper:ButtonHelper.IconSource), RelativeSource={RelativeSource TemplatedParent}}"
+                                   Width="{Binding Path=(helper:ButtonHelper.IconSize), RelativeSource={RelativeSource TemplatedParent}}"
+                                   Height="{Binding Path=(helper:ButtonHelper.IconSize), RelativeSource={RelativeSource TemplatedParent}}"
+                                   VerticalAlignment="Center"/>
+
+                            <TextBlock x:Name="PART_Text"
+                                       Text="{TemplateBinding Content}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="None"
+                                       TextWrapping="NoWrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <!-- IconPosition = IconOnly (기본값) 또는 Content가 비었을 때 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="helper:ButtonHelper.IconPosition" Value="IconOnly"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_Icon" Property="Margin" Value="0"/>
+                            <Setter Property="Padding" Value="8,0"/>
+                        </MultiTrigger>
+                        <!-- IconPosition에 따른 레이아웃 설정 -->
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_Icon" Property="Margin" Value="0"/>
+                            <Setter Property="Padding" Value="8,0"/>
+                        </Trigger>
+                        <Trigger Property="Content" Value="">
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_Icon" Property="Margin" Value="0"/>
+                            <Setter Property="Padding" Value="8,0"/>
+                        </Trigger>
+
+                        <!-- IconPosition = TextOnly 또는 IconSource가 없을 때 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="helper:ButtonHelper.IconPosition" Value="TextOnly"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_Text" Property="Margin" Value="0"/>
+                        </MultiTrigger>
+                        <Trigger Property="helper:ButtonHelper.IconSource" Value="{x:Null}">
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_Text" Property="Margin" Value="0"/>
+                        </Trigger>
+
+                        <!-- IconPosition = Left (아이콘 + 텍스트) -->
+                        <Trigger Property="helper:ButtonHelper.IconPosition" Value="Left">
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="PART_Icon" Property="Margin" Value="0,0,4,0"/>
+                            <Setter TargetName="PART_Text" Property="Margin" Value="0"/>
+                            <Setter TargetName="PART_ContentPanel" Property="FlowDirection" Value="LeftToRight"/>
+                            <Setter Property="Padding" Value="8,0,10,0"/>
+                        </Trigger>
+
+                        <!-- IconPosition = Right (텍스트 + 아이콘) -->
+                        <Trigger Property="helper:ButtonHelper.IconPosition" Value="Right">
+                            <Setter TargetName="PART_Icon" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="PART_Text" Property="Margin" Value="0,0,4,0"/>
+                            <Setter TargetName="PART_Icon" Property="Margin" Value="0"/>
+                            <Setter TargetName="PART_ContentPanel" Property="FlowDirection" Value="RightToLeft"/>
+                            <Setter Property="Padding" Value="10,0,8,0"/>
+                        </Trigger>
+
+                        <!-- ==================== 상태 변화 트리거 ==================== -->
+
+                        <!-- Hover 상태 -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderBrush" Value="{DynamicResource Gray400}" />
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.HoverIconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
+                        
+                        <!-- Hover 상태 + HoverIconSource가 null일 때 기본 아이콘 사용 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="helper:ButtonHelper.HoverIconSource" Value="{x:Null}"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.IconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </MultiTrigger>
+
+                        <!-- Pressed 상태 -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="BorderBrush" Value="{DynamicResource Machine500}" />
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.PressedIconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Machine500}"/>
+                        </Trigger>
+                        
+                        <!-- Pressed 상태 + PressedIconSource가 null일 때 기본 아이콘 사용 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsPressed" Value="True"/>
+                                <Condition Property="helper:ButtonHelper.PressedIconSource" Value="{x:Null}"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.IconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </MultiTrigger>
+
+                        <!-- Disabled 상태 -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="{DynamicResource Gray100}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource Gray300}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Gray400}"/>
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.DisabledIconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="PART_Icon" Property="Opacity" Value="0.7"/>
+                        </Trigger>
+                        
+                        <!-- Disabled 상태 + DisabledIconSource가 null일 때 기본 아이콘 사용 -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="False"/>
+                                <Condition Property="helper:ButtonHelper.DisabledIconSource" Value="{x:Null}"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Icon" Property="Source" Value="{Binding Path=(helper:ButtonHelper.IconSource), RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </MultiTrigger>
+
+                        <!-- Invalid 상태 (주석 처리) -->
+                        <!-- 나중에 ValidationHelper를 구현하면 아래 주석을 해제하세요 -->
+                        <!--
+                        <DataTrigger Binding="{Binding Path=(validation:ValidationHelper.IsValid), RelativeSource={RelativeSource Self}}" Value="False">
+                            <Setter Property="Background" Value="{DynamicResource Red50}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource Red700}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Red700}"/>
+                            <Setter TargetName="PART_Icon" Property="Source"
+                                    Value="{Binding Path=(helper:ButtonHelper.InvalidIconSource), RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={Binding Path=(helper:ButtonHelper.IconSource), RelativeSource={RelativeSource TemplatedParent}}}"/>
+                        </DataTrigger>
+                        -->
+
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

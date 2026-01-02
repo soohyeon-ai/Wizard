@@ -1,0 +1,59 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Style x:Key="StatusBadgeStyle" TargetType="ContentControl">
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="ContentControl">
+					<Border
+						Width="60"
+						Height="18"
+						Padding="0,2"
+						HorizontalAlignment="Center"
+						Background="{TemplateBinding Background}"
+						CornerRadius="9">
+						<TextBlock
+							HorizontalAlignment="Center"
+							VerticalAlignment="Center"
+							Foreground="{TemplateBinding Foreground}"
+							Style="{DynamicResource Body2}"
+							Text="{TemplateBinding Content}" />
+					</Border>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Setter Property="Background" Value="LightGray" />
+		<Setter Property="Foreground" Value="Black" />
+
+		<!--  상태별 색상 스타일  -->
+		<Style.Triggers>
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Critical">
+				<Setter Property="Background" Value="#FFEEEE" />
+				<Setter Property="Foreground" Value="#F44336" />
+			</DataTrigger>
+
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Error">
+				<Setter Property="Background" Value="#FFEEEE" />
+				<Setter Property="Foreground" Value="#F44336 " />
+			</DataTrigger>
+
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Warning">
+				<Setter Property="Background" Value="#FFF4CE" />
+				<Setter Property="Foreground" Value="#FC5B00" />
+			</DataTrigger>
+
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Notice">
+				<Setter Property="Background" Value="#FFF4CE" />
+				<Setter Property="Foreground" Value="#FC5B00" />
+			</DataTrigger>
+
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Info">
+				<Setter Property="Background" Value="{DynamicResource Agent50}" />
+				<Setter Property="Foreground" Value="{DynamicResource Agent700}" />
+			</DataTrigger>
+
+			<DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}}" Value="Success">
+				<Setter Property="Background" Value="{DynamicResource Machine25}" />
+				<Setter Property="Foreground" Value="{DynamicResource Machine500}" />
+			</DataTrigger>
+		</Style.Triggers>
+	</Style>
+</ResourceDictionary>

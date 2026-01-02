@@ -1,0 +1,802 @@
+import svgPaths from "./svg-6bg28lx5pr";
+
+function Group2() {
+  return (
+    <div className="relative shrink-0 size-[28px]">
+      <div className="absolute inset-[-7.14%]">
+        <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
+          <g id="Group 1000004054">
+            <g filter="url(#filter0_di_4_948)" id="Rectangle 85">
+              <path d={svgPaths.p1d34600} fill="var(--fill-0, white)" />
+            </g>
+            <g id="Group 65">
+              <path d={svgPaths.p2d44a930} fill="var(--fill-0, #5D25D0)" id="m" />
+              <path d={svgPaths.p33cf0b00} fill="url(#paint0_linear_4_948)" id="Vector 7" />
+            </g>
+          </g>
+          <defs>
+            <filter colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse" height="44.4144" id="filter0_di_4_948" width="32" x="4.25327e-08" y="-12.4144">
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" />
+              <feOffset />
+              <feGaussianBlur stdDeviation="1" />
+              <feComposite in2="hardAlpha" operator="out" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0" />
+              <feBlend in2="BackgroundImageFix" mode="normal" result="effect1_dropShadow_4_948" />
+              <feBlend in="SourceGraphic" in2="effect1_dropShadow_4_948" mode="normal" result="shape" />
+              <feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" />
+              <feOffset dy="-14.4144" />
+              <feGaussianBlur stdDeviation="8.10811" />
+              <feComposite in2="hardAlpha" k2="-1" k3="1" operator="arithmetic" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0.929167 0 0 0 0 0.964423 0 0 0 0 1 0 0 0 1 0" />
+              <feBlend in2="shape" mode="normal" result="effect2_innerShadow_4_948" />
+            </filter>
+            <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_4_948" x1="21.8298" x2="21.8298" y1="24.0846" y2="10.6761">
+              <stop stopColor="#4C19B5" />
+              <stop offset="1" stopColor="#210B4F" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Heading() {
+  return (
+    <div className="h-[22px] relative shrink-0 w-[94px]" data-name="Heading 1">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:SemiBold',sans-serif] leading-[normal] left-0 not-italic text-[#424242] text-[18px] text-nowrap top-px">Wizard</p>
+      </div>
+    </div>
+  );
+}
+
+function Container() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[32px] items-center relative shrink-0 w-full" data-name="Container">
+      <Group2 />
+      <Heading />
+    </div>
+  );
+}
+
+function Container1() {
+  return (
+    <div className="h-[80px] relative rounded-[3px] shrink-0 w-full" data-name="Container">
+      <div aria-hidden="true" className="absolute border-[#e0e0e0] border-[0px_0px_0.8px] border-solid inset-0 pointer-events-none rounded-[3px]" />
+      <div className="size-full">
+        <div className="content-stretch flex flex-col items-start pb-[0.8px] pt-[24px] px-[24px] relative size-full">
+          <Container />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Icon() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 20 20">
+        <g clipPath="url(#clip0_4_932)" id="Icon">
+          <path d="M10 16.6667V18.3333" id="Vector" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M10 1.66667V3.33333" id="Vector_2" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M14.1667 16.6667V18.3333" id="Vector_3" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M14.1667 1.66667V3.33333" id="Vector_4" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M1.66667 10H3.33333" id="Vector_5" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M1.66667 14.1667H3.33333" id="Vector_6" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M1.66667 5.83333H3.33333" id="Vector_7" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M16.6667 10H18.3333" id="Vector_8" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M16.6667 14.1667H18.3333" id="Vector_9" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M16.6667 5.83333H18.3333" id="Vector_10" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M5.83333 16.6667V18.3333" id="Vector_11" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M5.83333 1.66667V3.33333" id="Vector_12" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d={svgPaths.p2c8a7980} id="Vector_13" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d={svgPaths.p23127840} id="Vector_14" stroke="var(--stroke-0, #5D25D0)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+        </g>
+        <defs>
+          <clipPath id="clip0_4_932">
+            <rect fill="white" height="20" width="20" />
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+  );
+}
+
+function Text() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[55px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-0 not-italic text-[#5d25d0] text-[12px] text-nowrap top-[2px]">Controller</p>
+      </div>
+    </div>
+  );
+}
+
+function Controller() {
+  return (
+    <div className="bg-[#ebe4f9] content-stretch flex gap-[12px] h-[44px] items-center pl-[16px] pr-0 py-0 relative rounded-[5px] shrink-0 w-[205px]" data-name="Controller">
+      <Icon />
+      <Text />
+    </div>
+  );
+}
+
+function Icon1() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 20 20">
+        <g id="Icon">
+          <path d={svgPaths.p18350d00} id="Vector" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d={svgPaths.p380a7500} id="Vector_2" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Text1() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[43.1px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-[21.5px] not-italic text-[#424242] text-[12px] text-center text-nowrap top-[2px] translate-x-[-50%]">Camera</p>
+      </div>
+    </div>
+  );
+}
+
+function Camera() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[44px] items-center px-[16px] py-[10px] relative rounded-[5px] shrink-0 w-[205px]" data-name="camera">
+      <Icon1 />
+      <Text1 />
+    </div>
+  );
+}
+
+function Icon2() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 20 20">
+        <g id="Icon">
+          <path d={svgPaths.pdf995c0} id="Vector" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M7.5 15H12.5" id="Vector_2" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M8.33333 18.3333H11.6667" id="Vector_3" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Text2() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[55px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-0 not-italic text-[#424242] text-[12px] text-nowrap top-[2px]">Light</p>
+      </div>
+    </div>
+  );
+}
+
+function Light() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[44px] items-center pl-[16px] pr-0 py-0 relative rounded-[5px] shrink-0 w-[205px]" data-name="Light">
+      <Icon2 />
+      <Text2 />
+    </div>
+  );
+}
+
+function Icon3() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 20 20">
+        <g clipPath="url(#clip0_4_923)" id="Icon">
+          <path d={svgPaths.p14d24500} id="Vector" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d={svgPaths.p25499600} id="Vector_2" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+        </g>
+        <defs>
+          <clipPath id="clip0_4_923">
+            <rect fill="white" height="20" width="20" />
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+  );
+}
+
+function Text3() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[55px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-0 not-italic text-[#424242] text-[12px] text-nowrap top-[2px]">FDC</p>
+      </div>
+    </div>
+  );
+}
+
+function Fdc() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[44px] items-center pl-[16px] pr-0 py-0 relative rounded-[5px] shrink-0 w-[205px]" data-name="FDC">
+      <Icon3 />
+      <Text3 />
+    </div>
+  );
+}
+
+function Icon4() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 20 20">
+        <g id="Icon">
+          <path d={svgPaths.pcddfd00} id="Vector" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M17.5 17.5L13.875 13.875" id="Vector_2" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M9.16667 6.66667V11.6667" id="Vector_3" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+          <path d="M6.66667 9.16667H11.6667" id="Vector_4" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.66667" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Text4() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[58px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-0 not-italic text-[#424242] text-[12px] text-nowrap top-[2px]">ZoomLens</p>
+      </div>
+    </div>
+  );
+}
+
+function ZoomLens() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[44px] items-center pl-[16px] pr-0 py-0 relative rounded-[5px] shrink-0 w-[205px]" data-name="ZoomLens">
+      <Icon4 />
+      <Text4 />
+    </div>
+  );
+}
+
+function Group() {
+  return (
+    <div className="absolute inset-[8.33%]" data-name="Group">
+      <div className="absolute inset-[-4.5%]">
+        <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18.1667 18.1667">
+          <g id="Group">
+            <path d={svgPaths.p331c9d00} id="Vector" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+            <path d={svgPaths.p1dadc080} id="Vector_2" stroke="var(--stroke-0, #424242)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function IconoirLens() {
+  return (
+    <div className="relative shrink-0 size-[20px]" data-name="iconoir:lens">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <Group />
+      </div>
+    </div>
+  );
+}
+
+function Text5() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-[58px]" data-name="Text">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <p className="absolute font-['Pretendard:Medium',sans-serif] leading-[normal] left-0 not-italic text-[#424242] text-[12px] text-nowrap top-[2px]">Turret</p>
+      </div>
+    </div>
+  );
+}
+
+function Turret() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[44px] items-center pl-[16px] pr-0 py-0 relative rounded-[5px] shrink-0 w-[205px]" data-name="Turret">
+      <IconoirLens />
+      <Text5 />
+    </div>
+  );
+}
+
+function Navigation() {
+  return (
+    <div className="content-stretch flex flex-col gap-[4px] h-[284px] items-start relative shrink-0 w-[205px]" data-name="Navigation">
+      <Controller />
+      <Camera />
+      <Light />
+      <Fdc />
+      <ZoomLens />
+      <Turret />
+    </div>
+  );
+}
+
+function Frame6() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full">
+      <Container1 />
+      <Navigation />
+    </div>
+  );
+}
+
+function Frame2() {
+  return (
+    <div className="absolute bg-[#5d25d0] content-stretch flex inset-0 items-center justify-center px-[17px] py-[7px] rounded-[2px]">
+      <p className="font-['Pretendard:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[12px] text-center text-nowrap text-white">저장</p>
+    </div>
+  );
+}
+
+function ButtonPu() {
+  return (
+    <div className="basis-0 grow min-h-px min-w-px relative shrink-0 w-full" data-name="Button_pu">
+      <Frame2 />
+    </div>
+  );
+}
+
+function Container2() {
+  return (
+    <div className="h-[64px] relative shrink-0 w-full" data-name="Container">
+      <div aria-hidden="true" className="absolute border-[#e0e0e0] border-[1px_0px_0px] border-solid inset-0 pointer-events-none" />
+      <div className="size-full">
+        <div className="content-stretch flex flex-col items-start p-[15px] relative size-full">
+          <ButtonPu />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Frame7() {
+  return (
+    <div className="absolute content-stretch flex flex-col gap-[172px] items-start left-[-1px] top-0 w-[237px]">
+      <Frame6 />
+      <Container2 />
+    </div>
+  );
+}
+
+function Container3() {
+  return (
+    <div className="absolute bg-white border border-[#e0e0e0] border-solid h-[617px] left-[14px] rounded-[3px] top-[14px] w-[237px]" data-name="Container">
+      <Frame7 />
+    </div>
+  );
+}
+
+function Heading1() {
+  return (
+    <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Heading 2">
+      <p className="font-['Pretendard:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#424242] text-[15px] text-nowrap">Controller</p>
+    </div>
+  );
+}
+
+function Paragraph() {
+  return (
+    <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Paragraph">
+      <p className="font-['Pretendard:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#9e9e9e] text-[13px] w-[238px]">사용할 하드웨어를 선택하고 개수를 지정하세요</p>
+    </div>
+  );
+}
+
+function Container4() {
+  return (
+    <div className="bg-white h-[93px] relative rounded-tl-[3px] rounded-tr-[3px] shrink-0 w-full" data-name="Container">
+      <div aria-hidden="true" className="absolute border-[#e0e0e0] border-[0px_0px_0.8px] border-solid inset-0 pointer-events-none rounded-tl-[3px] rounded-tr-[3px]" />
+      <div className="size-full">
+        <div className="content-stretch flex flex-col gap-[6px] items-start p-[24px] relative size-full">
+          <Heading1 />
+          <Paragraph />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Heading2() {
+  return (
+    <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Heading 3">
+      <p className="font-['Pretendard:SemiBold',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#424242] text-[15px] text-nowrap">하드웨어 선택</p>
+    </div>
+  );
+}
+
+function CheckboxDefault() {
+  return (
+    <div className="relative shrink-0 size-[16px]" data-name="Checkbox_default">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <div className="absolute bg-[#fafafa] border border-[#bdbdbd] border-solid inset-0 rounded-[2px]" />
+      </div>
+    </div>
+  );
+}
+
+function Label() {
+  return (
+    <div className="relative shrink-0 w-[95px]" data-name="Label">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center relative w-full">
+        <p className="font-['Arial:Regular',sans-serif] leading-[18px] not-italic relative shrink-0 text-[#424242] text-[12px] text-nowrap">ACS</p>
+      </div>
+    </div>
+  );
+}
+
+function DropdownArrowGray() {
+  return (
+    <div className="relative size-[16px]" data-name="dropdown_arrow_gray">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 16 16">
+        <g id="dropdown_arrow_gray">
+          <path d={svgPaths.pdf42d00} fill="var(--fill-0, #BDBDBD)" id="Vector" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Frame() {
+  return (
+    <div className="bg-[#f5f5f5] h-[28px] relative rounded-[2px] shrink-0 w-full">
+      <div aria-hidden="true" className="absolute border border-[#bdbdbd] border-solid inset-0 pointer-events-none rounded-[2px]" />
+      <div className="flex flex-row items-center size-full">
+        <div className="content-stretch flex items-center justify-between px-[10px] py-[6px] relative size-full">
+          <p className="font-['Pretendard:Medium',sans-serif] h-[13.067px] leading-[normal] not-italic relative shrink-0 text-[#9e9e9e] text-[12px] text-center w-[38px]">3.13.10</p>
+          <div className="flex items-center justify-center relative shrink-0 size-[16px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+            <div className="flex-none rotate-[90deg]">
+              <DropdownArrowGray />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComboboxDefault() {
+  return (
+    <div className="basis-0 grow min-h-px min-w-px relative shrink-0" data-name="Combobox_default">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative w-full">
+        <Frame />
+      </div>
+    </div>
+  );
+}
+
+function IcBaselineArrowBackIosNew() {
+  return (
+    <div className="relative size-[10px]" data-name="ic:baseline-arrow-back-ios-new">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 10 10">
+        <g id="ic:baseline-arrow-back-ios-new">
+          <path d={svgPaths.p29eb7500} fill="var(--fill-0, #9E9E9E)" id="Vector" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Frame3() {
+  return (
+    <div className="content-stretch flex flex-col gap-[2px] items-start relative shrink-0 w-[10px]">
+      <div className="flex items-center justify-center relative shrink-0 size-[10px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+        <div className="flex-none rotate-[90deg]">
+          {[...Array(2).keys()].map((_, i) => (
+            <IcBaselineArrowBackIosNew key={i} />
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-center relative shrink-0 size-[10px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+        <div className="flex-none rotate-[270deg]" />
+      </div>
+    </div>
+  );
+}
+
+function TextboxUpdownButton() {
+  return (
+    <div className="bg-[#eee] h-full relative rounded-[3px] shrink-0 w-[78px]" data-name="Textbox_UpdownButton">
+      <div aria-hidden="true" className="absolute border border-[#bdbdbd] border-solid inset-0 pointer-events-none rounded-[3px]" />
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between px-[8px] py-[2px] relative size-full">
+        <p className="font-['Pretendard:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#bdbdbd] text-[12px] text-nowrap">0</p>
+        <Frame3 />
+      </div>
+    </div>
+  );
+}
+
+function Container5() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[28px] items-center relative shrink-0 w-[330px]" data-name="Container">
+      <CheckboxDefault />
+      <Label />
+      <ComboboxDefault />
+      <TextboxUpdownButton />
+    </div>
+  );
+}
+
+function CheckboxDefault1() {
+  return (
+    <div className="relative shrink-0 size-[16px]" data-name="Checkbox_default">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid relative size-full">
+        <div className="absolute bg-[#fafafa] border border-[#bdbdbd] border-solid inset-0 rounded-[2px]" />
+      </div>
+    </div>
+  );
+}
+
+function Label1() {
+  return (
+    <div className="relative shrink-0 w-[95px]" data-name="Label">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center relative w-full">
+        <p className="font-['Arial:Regular',sans-serif] leading-[18px] not-italic relative shrink-0 text-[#424242] text-[12px] text-nowrap">AJIN</p>
+      </div>
+    </div>
+  );
+}
+
+function DropdownArrowGray1() {
+  return (
+    <div className="relative size-[16px]" data-name="dropdown_arrow_gray">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 16 16">
+        <g id="dropdown_arrow_gray">
+          <path d={svgPaths.pdf42d00} fill="var(--fill-0, #BDBDBD)" id="Vector" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Frame1() {
+  return (
+    <div className="bg-[#f5f5f5] h-[28px] relative rounded-[2px] shrink-0 w-full">
+      <div aria-hidden="true" className="absolute border border-[#bdbdbd] border-solid inset-0 pointer-events-none rounded-[2px]" />
+      <div className="flex flex-row items-center size-full">
+        <div className="content-stretch flex items-center justify-between px-[10px] py-[6px] relative size-full">
+          <p className="font-['Pretendard:Medium',sans-serif] h-[13.067px] leading-[normal] not-italic relative shrink-0 text-[#9e9e9e] text-[12px] w-[38px]">4.1.6.3</p>
+          <div className="flex items-center justify-center relative shrink-0 size-[16px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+            <div className="flex-none rotate-[90deg]">
+              <DropdownArrowGray1 />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComboboxDefault1() {
+  return (
+    <div className="basis-0 grow min-h-px min-w-px relative shrink-0" data-name="Combobox_default">
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative w-full">
+        <Frame1 />
+      </div>
+    </div>
+  );
+}
+
+function IcBaselineArrowBackIosNew1() {
+  return (
+    <div className="relative size-[10px]" data-name="ic:baseline-arrow-back-ios-new">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 10 10">
+        <g id="ic:baseline-arrow-back-ios-new">
+          <path d={svgPaths.p29eb7500} fill="var(--fill-0, #9E9E9E)" id="Vector" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Frame4() {
+  return (
+    <div className="content-stretch flex flex-col gap-[2px] items-start relative shrink-0 w-[10px]">
+      <div className="flex items-center justify-center relative shrink-0 size-[10px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+        <div className="flex-none rotate-[90deg]">
+          {[...Array(2).keys()].map((_, i) => (
+            <IcBaselineArrowBackIosNew1 key={i} />
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-center relative shrink-0 size-[10px]" style={{ "--transform-inner-width": "300", "--transform-inner-height": "150" } as React.CSSProperties}>
+        <div className="flex-none rotate-[270deg]" />
+      </div>
+    </div>
+  );
+}
+
+function TextboxUpdownButton1() {
+  return (
+    <div className="bg-[#eee] h-full relative rounded-[3px] shrink-0 w-[78px]" data-name="Textbox_UpdownButton">
+      <div aria-hidden="true" className="absolute border border-[#bdbdbd] border-solid inset-0 pointer-events-none rounded-[3px]" />
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between px-[8px] py-[2px] relative size-full">
+        <p className="font-['Pretendard:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#bdbdbd] text-[12px] text-nowrap">0</p>
+        <Frame4 />
+      </div>
+    </div>
+  );
+}
+
+function Container6() {
+  return (
+    <div className="content-stretch flex gap-[12px] h-[28px] items-center relative shrink-0 w-[330px]" data-name="Container">
+      <CheckboxDefault1 />
+      <Label1 />
+      <ComboboxDefault1 />
+      <TextboxUpdownButton1 />
+    </div>
+  );
+}
+
+function Container7() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-name="Container">
+      <Container5 />
+      <Container6 />
+    </div>
+  );
+}
+
+function IcBaselinePlus() {
+  return (
+    <div className="[grid-area:1_/_1] ml-0 mt-0 relative size-[16px]" data-name="ic:baseline-plus">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 16 16">
+        <g id="ic:baseline-plus">
+          <path d={svgPaths.p34141100} fill="var(--fill-0, #855CDC)" id="Vector" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Group1() {
+  return (
+    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
+      <IcBaselinePlus />
+    </div>
+  );
+}
+
+function ButtonPinkIcon() {
+  return (
+    <div className="bg-[#f4efff] h-[34px] relative rounded-[2px] shrink-0 w-full" data-name="Button_pink_icon">
+      <div className="flex flex-row items-center justify-center size-full">
+        <div className="content-stretch flex gap-[8px] items-center justify-center px-[10px] py-[7px] relative size-full">
+          <Group1 />
+          <p className="font-['Pretendard:Medium',sans-serif] leading-[normal] not-italic relative shrink-0 text-[#855cdc] text-[12px] text-center text-nowrap">확인</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HardwareSelector() {
+  return (
+    <div className="bg-white relative rounded-[5px] shrink-0 w-full" data-name="HardwareSelector">
+      <div aria-hidden="true" className="absolute border-[#e0e0e0] border-[0.8px] border-solid inset-0 pointer-events-none rounded-[5px]" />
+      <div className="size-full">
+        <div className="content-stretch flex flex-col gap-[16px] items-start p-[24px] relative w-full">
+          <Heading2 />
+          <Container7 />
+          <ButtonPinkIcon />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Paragraph1() {
+  return (
+    <div className="h-[18px] relative shrink-0 w-full" data-name="Paragraph">
+      <p className="absolute font-['Pretendard:Regular',sans-serif] leading-[normal] left-[calc(50%-0.5px)] not-italic text-[#9e9e9e] text-[12px] text-center text-nowrap top-[calc(50%-6.8px)] translate-x-[-50%]">추가된 하드웨어가 없습니다</p>
+    </div>
+  );
+}
+
+function HardwareList() {
+  return (
+    <div className="bg-white h-[83.6px] relative rounded-[5px] shrink-0 w-full" data-name="HardwareList">
+      <div aria-hidden="true" className="absolute border-[#e0e0e0] border-[0.8px] border-solid inset-0 pointer-events-none rounded-[5px]" />
+      <div className="size-full">
+        <div className="content-stretch flex flex-col items-start pb-[0.8px] pt-[32.8px] px-[32.8px] relative size-full">
+          <Paragraph1 />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Container8() {
+  return (
+    <div className="content-stretch flex flex-col gap-[24px] h-[329px] items-start relative shrink-0 w-full" data-name="Container">
+      <HardwareSelector />
+      <HardwareList />
+    </div>
+  );
+}
+
+function Container9() {
+  return (
+    <div className="h-[375px] relative shrink-0 w-full" data-name="Container">
+      <div className="overflow-clip rounded-[inherit] size-full">
+        <div className="content-stretch flex flex-col items-start pb-0 pt-[24px] px-[24px] relative size-full">
+          <Container8 />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Container10() {
+  return (
+    <div className="absolute bg-white content-stretch flex flex-col h-[617px] items-start left-[265px] p-px rounded-[3px] top-[14px] w-[428px]" data-name="Container">
+      <div aria-hidden="true" className="absolute border border-[#e0e0e0] border-solid inset-0 pointer-events-none rounded-[3px]" />
+      <Container4 />
+      <Container9 />
+    </div>
+  );
+}
+
+function Frame5() {
+  return (
+    <div className="absolute bg-white h-[617px] left-[-99px] rounded-[3px] top-[-259px] w-[350px]">
+      <div aria-hidden="true" className="absolute border border-[#e0e0e0] border-solid inset-0 pointer-events-none rounded-[3px]" />
+    </div>
+  );
+}
+
+function Icon5() {
+  return (
+    <div className="relative shrink-0 size-[32px]" data-name="Icon">
+      <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 32 32">
+        <g id="Icon">
+          <path d="M28 28L22.2133 22.2133" id="Vector" stroke="var(--stroke-0, #855CDC)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+          <path d={svgPaths.p27fd0e80} id="Vector_2" stroke="var(--stroke-0, #855CDC)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.66667" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function Container11() {
+  return (
+    <div className="absolute bg-[#f4efff] content-stretch flex items-center justify-center left-[45px] rounded-[2.68435e+07px] size-[64px] top-0" data-name="Container">
+      <Icon5 />
+    </div>
+  );
+}
+
+function Paragraph2() {
+  return (
+    <div className="absolute content-stretch flex items-center justify-center left-[calc(50%+0.5px)] top-[80px] translate-x-[-50%]" data-name="Paragraph">
+      <p className="font-['Arial:Regular','Noto_Sans_KR:Regular',sans-serif] leading-[18px] relative shrink-0 text-[#9e9e9e] text-[12px] text-center text-nowrap" style={{ fontVariationSettings: "'wght' 400" }}>
+        설정할 하드웨어를 선택하세요
+      </p>
+    </div>
+  );
+}
+
+function HardwareConfig() {
+  return (
+    <div className="absolute h-[99px] left-[806px] top-[273px] w-[152px]" data-name="HardwareConfig">
+      <Frame5 />
+      <Container11 />
+      <Paragraph2 />
+    </div>
+  );
+}
+
+export default function HardwareWizardController() {
+  return (
+    <div className="bg-[#f5f5f5] relative size-full" data-name="HardwareWizard_Controller">
+      <Container3 />
+      <Container10 />
+      <HardwareConfig />
+    </div>
+  );
+}

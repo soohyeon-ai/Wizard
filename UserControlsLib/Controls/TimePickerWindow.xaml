@@ -1,0 +1,181 @@
+<Window
+	x:Class="UserControlsLib.Controls.TimePickerWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Width="190"
+	Height="115"
+	ResizeMode="NoResize"
+	ShowInTaskbar="False"
+	WindowStartupLocation="CenterOwner"
+	WindowStyle="None">
+	<Border
+		Padding="15,18,15,12"
+		BorderBrush="{StaticResource Gray300}"
+		BorderThickness="0.5"
+		CornerRadius="2">
+		<Grid>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="Auto" />
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
+				<RowDefinition Height="Auto" />
+			</Grid.RowDefinitions>
+
+			<!--  시간 텍스트 표시용 TextBox  -->
+			<TextBox
+				x:Name="HourDisplayBox"
+				Grid.Row="0"
+				Grid.Column="0"
+				HorizontalAlignment="Stretch"
+				VerticalAlignment="Stretch"
+				IsReadOnly="True"
+				PreviewMouseDown="HourDisplayBox_PreviewMouseDown"
+				PreviewMouseWheel="HourDisplayBox_PreviewMouseWheel"
+				Style="{StaticResource TextBoxDefault}"
+				TextAlignment="Center" />
+			<!--  시간 선택용 Popup  -->
+			<Popup
+				x:Name="HourPopup"
+				AllowsTransparency="True"
+				Placement="Center"
+				PlacementTarget="{Binding ElementName=HourDisplayBox}"
+				StaysOpen="True">
+				<Border
+					Padding="0"
+					Background="White"
+					BorderBrush="#DDD"
+					BorderThickness="1"
+					CornerRadius="6">
+					<StackPanel>
+						<Button
+							x:Name="BtnHourUp"
+							Height="24"
+							Click="BtnHourUp_Click"
+							Style="{StaticResource ActionButtonStyle}">
+							<Image Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropup_arrow_gray.png" />
+						</Button>
+						<ListBox
+							x:Name="HourListBox"
+							Width="60"
+							BorderBrush="Transparent"
+							PreviewMouseLeftButtonDown="HourListBox_PreviewMouseLeftButtonDown"
+							ScrollViewer.VerticalScrollBarVisibility="Hidden"
+							SelectionChanged="HourListBox_SelectionChanged">
+							<ListBox.ItemContainerStyle>
+								<Style TargetType="ListBoxItem">
+									<Setter Property="HorizontalContentAlignment" Value="Center" />
+									<Setter Property="VerticalContentAlignment" Value="Center" />
+									<Setter Property="FontFamily" Value="{StaticResource PretendardFont_SemiBold}" />
+									<Setter Property="Foreground" Value="{StaticResource Gray700}" />
+									<Style.Triggers>
+										<Trigger Property="IsMouseOver" Value="True">
+											<Setter Property="Background" Value="#D6E4FF" />
+										</Trigger>
+										<Trigger Property="IsSelected" Value="True">
+											<Setter Property="Foreground" Value="{StaticResource Gray800}" />
+											<Setter Property="Background" Value="#EEE" />
+										</Trigger>
+									</Style.Triggers>
+								</Style>
+							</ListBox.ItemContainerStyle>
+						</ListBox>
+						<Button
+							x:Name="BtnHourDown"
+							Height="24"
+							Click="BtnHourDown_Click"
+							Style="{StaticResource ActionButtonStyle}">
+							<Image Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropdown_arrow_gray.png" />
+						</Button>
+					</StackPanel>
+				</Border>
+			</Popup>
+			<TextBlock
+				Grid.Row="0"
+				Grid.Column="1"
+				Padding="4,0"
+				HorizontalAlignment="Stretch"
+				VerticalAlignment="Center"
+				Style="{StaticResource Titleh4}"
+				Text=":" />
+			<TextBox
+				x:Name="MinuteDisplayBox"
+				Grid.Row="0"
+				Grid.Column="2"
+				HorizontalAlignment="Stretch"
+				VerticalAlignment="Stretch"
+				PreviewMouseDown="MinuteDisplayBox_PreviewMouseDown"
+				PreviewMouseWheel="MinuteDisplayBox_PreviewMouseWheel"
+				Style="{StaticResource TextBoxDefault}"
+				TextAlignment="Center" />
+			<!--  시간 선택용 Popup  -->
+			<Popup
+				x:Name="MinutePopup"
+				AllowsTransparency="True"
+				Placement="Center"
+				PlacementTarget="{Binding ElementName=MinuteDisplayBox}"
+				StaysOpen="True">
+				<Border
+					Padding="0"
+					Background="White"
+					BorderBrush="#DDD"
+					BorderThickness="1"
+					CornerRadius="6">
+					<StackPanel>
+						<Button
+							x:Name="BtnMinuteUp"
+							Height="24"
+							Click="BtnMinuteUp_Click"
+							Style="{StaticResource ActionButtonStyle}">
+							<Image Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropup_arrow_gray.png" />
+						</Button>
+						<ListBox
+							x:Name="MinuteListBox"
+							Width="60"
+							BorderBrush="Transparent"
+							PreviewMouseLeftButtonDown="MinuteListBox_PreviewMouseLeftButtonDown"
+							ScrollViewer.VerticalScrollBarVisibility="Hidden"
+							SelectionChanged="MinuteListBox_SelectionChanged">
+							<ListBox.ItemContainerStyle>
+								<Style TargetType="ListBoxItem">
+									<Setter Property="HorizontalContentAlignment" Value="Center" />
+									<Setter Property="VerticalContentAlignment" Value="Center" />
+									<Setter Property="FontFamily" Value="{StaticResource PretendardFont_SemiBold}" />
+									<Setter Property="Foreground" Value="{StaticResource Gray700}" />
+									<Style.Triggers>
+										<Trigger Property="IsMouseOver" Value="True">
+											<Setter Property="Background" Value="#D6E4FF" />
+										</Trigger>
+										<Trigger Property="IsSelected" Value="True">
+											<Setter Property="Foreground" Value="{StaticResource Gray800}" />
+											<Setter Property="Background" Value="#EEE" />
+										</Trigger>
+									</Style.Triggers>
+								</Style>
+							</ListBox.ItemContainerStyle>
+						</ListBox>
+						<Button
+							x:Name="BtnMinuteDown"
+							Height="24"
+							Click="BtnMinuteDown_Click"
+							Style="{StaticResource ActionButtonStyle}">
+							<Image Source="pack://application:,,,/UserControlsLib;component/Assets/Icons/dropdown_arrow_gray.png" />
+						</Button>
+					</StackPanel>
+				</Border>
+			</Popup>
+			<Button
+				Grid.Row="2"
+				Grid.Column="0"
+				Grid.ColumnSpan="3"
+				Margin="0,14,0,0"
+				HorizontalAlignment="Stretch"
+				VerticalAlignment="Bottom"
+				Click="ApplyButton_Click"
+				Content="적용"
+				Style="{StaticResource ButtonDefault}" />
+		</Grid>
+	</Border>
+</Window>

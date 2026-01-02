@@ -1,0 +1,143 @@
+<UserControl x:Class="HardwareWizard.Views.HardwareSettingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:UserControlsLib.Controls;assembly=UserControlsLib"
+             mc:Ignorable="d" 
+             Width="350" Height="617">
+    
+    <!-- HardwareSettingView: 하드웨어 타입별 설정 폼 -->
+    <Border Background="{StaticResource White}"
+            BorderBrush="{StaticResource Gray300}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" 
+                    Padding="24" 
+                    BorderBrush="{StaticResource Gray300}" 
+                    BorderThickness="0,0,0,1">
+                <StackPanel>
+                    <TextBlock Text="설정" 
+                             Style="{StaticResource Titleh5}"
+                             Margin="0,0,0,4"/>
+                    
+                    <!-- Hardware Info -->
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SubTitle2}">
+                            <Run Text="{Binding SelectedHardware.Name, Mode=OneWay}"/>
+                            <Run Text=" #1"/>
+                        </TextBlock>
+                        <Border Style="{StaticResource BadgeDefault}" Margin="8,0,0,0">
+                            <TextBlock Style="{StaticResource BadgeTextDefault}">
+                                <Run Text="v"/>
+                                <Run Text="{Binding SelectedHardware.Version, Mode=OneWay}"/>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Config Form -->
+            <StackPanel Grid.Row="1" Margin="24">
+                
+                <!-- Controller Config -->
+                    <StackPanel Visibility="{Binding IsControllerSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                        <controls:LabeledTextBox Label="IP" 
+                                               Text="{Binding SelectedHardware.IP, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+
+                        <controls:LabeledTextBox Label="Port" 
+                                               Text="{Binding SelectedHardware.Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+
+                        <!-- 재사용: NumericUpDown -->
+                        <TextBlock Text="AxisCount" Style="{StaticResource SubTitle2}" Margin="0,0,0,8"/>
+                        <controls:NumericUpDown x:Name="AxisCountInput"
+                                              Height="36"
+                                              Margin="0,0,0,16"/>
+
+                        <TextBlock Text="InputCount" Style="{StaticResource SubTitle2}" Margin="0,0,0,8"/>
+                        <controls:NumericUpDown x:Name="InputCountInput"
+                                              Height="36"
+                                              Margin="0,0,0,16"/>
+
+                        <TextBlock Text="OutputCount" Style="{StaticResource SubTitle2}" Margin="0,0,0,8"/>
+                        <controls:NumericUpDown x:Name="OutputCountInput"
+                                              Height="36"
+                                              Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Module Search" Style="{StaticResource SubTitle2}" Margin="0,0,0,8"/>
+                        <Button Content="Auto Search" 
+                              Style="{StaticResource ButtonDefaultNavy}"
+                              Height="40"
+                              HorizontalAlignment="Stretch"
+                              Command="{Binding AutoSearchCommand}"/>
+                    </StackPanel>
+
+                    <!-- Camera Config -->
+                    <StackPanel Visibility="{Binding IsCameraSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!-- 재사용: LabeledTextBox -->
+                        <controls:LabeledTextBox Label="Index" 
+                                               Text="{Binding SelectedHardware.CameraIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+                    </StackPanel>
+
+                    <!-- Light Config -->
+                    <StackPanel Visibility="{Binding IsLightSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!-- 재사용: LabeledTextBox -->
+                        <controls:LabeledTextBox Label="PortName" 
+                                               Text="{Binding SelectedHardware.PortName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+                    </StackPanel>
+
+                    <!-- FDC Config -->
+                    <StackPanel Visibility="{Binding IsFDCSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!-- 재사용: LabeledTextBox -->
+                        <controls:LabeledTextBox Label="FDCType" 
+                                               Text="{Binding SelectedHardware.FDCType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+
+                        <!-- 재사용: LabeledTextBox -->
+                        <controls:LabeledTextBox Label="Digit" 
+                                               Text="{Binding SelectedHardware.Digit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+
+                        <controls:LabeledTextBox Label="Min" 
+                                               Text="{Binding SelectedHardware.Min, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+
+                        <controls:LabeledTextBox Label="Max" 
+                                               Text="{Binding SelectedHardware.Max, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+                    </StackPanel>
+
+                    <!-- ZoomLens & Turret Config -->
+                    <StackPanel Visibility="{Binding IsZoomLensOrTurretSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!-- 재사용: LabeledTextBox -->
+                        <controls:LabeledTextBox Label="PortName" 
+                                               Text="{Binding SelectedHardware.PortName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                               TextBoxHeight="36"
+                                               Margin="0,0,0,16"/>
+                    </StackPanel>
+
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
+
